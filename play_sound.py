@@ -46,16 +46,19 @@ def play_windows(wav):
 
 def play_macos(wav):
     # afplay ships with macOS. Popen is non-blocking: the child keeps playing
-    # after this script exits.
-    subprocess.Popen(["afplay", wav])
+    # after this script exits. start_new_session detaches the child from this
+    # script's session so a SIGHUP (e.g. controlling terminal closed) can't
+    # cut playback short.
+    subprocess.Popen(["afplay", wav], start_new_session=True)
 
 
 def play_linux(wav):
     # Try PipeWire, then PulseAudio, then ALSA. Use whichever the system has.
+    # start_new_session=True detaches the child (same rationale as play_macos).
     for cmd in ("pw-play", "paplay", "aplay"):
         if shutil.which(cmd):
             try:
-                subprocess.Popen([cmd, wav])
+                subprocess.Popen([cmd, wav], start_new_session=True)
                 return
             except OSError:
                 # Found in PATH but failed to launch; try the next one.
