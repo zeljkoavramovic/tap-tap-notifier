@@ -1,3 +1,4 @@
-tap-tap-notifier.7z
+*.7z
+*.zip
 __pycache__/
 *.pyc
