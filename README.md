@@ -64,6 +64,23 @@ Each agent invokes `play_sound.py <wav>` on the relevant event. The script plays
 
 
 
+## Troubleshooting
+
+If no sound plays, isolate the cause before anything else - run the script directly:
+
+```bash
+python play_sound.py tap-tap-tap.wav
+```
+
+Then report what happened:
+
+- **Sound heard** - audio works; the issue is the agent's hook/config not firing the script. Check the relevant config entry in the [Install](#install) table for your agent.
+- **No sound** - the issue is audio playback on your machine, not the agent wiring. Open an issue and include your OS, any error output, and the audio path the script reported.
+
+> **macOS / Linux:** use `python3` instead of `python` if that's how your interpreter is named.
+
+
+
 ## Uninstall
 
 - **Codex:** remove the `notify` line from `~/.codex/config.toml`; delete `play_sound.py` + `knock-knock-knock-knock.wav` from `~/.codex/`.
